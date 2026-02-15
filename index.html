@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashiyana Homies - Watch Together</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Crimson+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --warmOrange: #E88D67;
+            --sageGreen: #8FAD88;
+            --cream: #FFF8E8;
+            --deepGreen: #5A7C5A;
+            --softBrown: #A67C52;
+            --lightPeach: #FFE5D9;
+            --skyBlue: #B8D4E8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Crimson Pro', serif;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--lightPeach) 100%);
+            color: var(--deepGreen);
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Floating Cloud Animation Background */
+        .clouds-container {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 100px;
+            opacity: 0.6;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .cloud::before, .cloud::after {
+            content: '';
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 100px;
+        }
+
+        .cloud1 {
+            width: 120px;
+            height: 40px;
+            top: 10%;
+            left: -150px;
+            animation-duration: 35s;
+        }
+
+        .cloud1::before {
+            width: 60px;
+            height: 60px;
+            top: -30px;
+            left: 20px;
+        }
+
+        .cloud1::after {
+            width: 80px;
+            height: 50px;
+            top: -25px;
+            right: 20px;
+        }
+
+        .cloud2 {
+            width: 100px;
+            height: 35px;
+            top: 30%;
+            left: -120px;
+            animation-duration: 28s;
+            animation-delay: 5s;
+        }
+
+        .cloud2::before {
+            width: 50px;
+            height: 50px;
+            top: -25px;
+            left: 15px;
+        }
+
+        .cloud2::after {
+            width: 65px;
+            height: 40px;
+            top: -20px;
+            right: 15px;
+        }
+
+        .cloud3 {
+            width: 90px;
+            height: 30px;
+            top: 60%;
+            left: -100px;
+            animation-duration: 32s;
+            animation-delay: 10s;
+        }
+
+        .cloud3::before {
+            width: 45px;
+            height: 45px;
+            top: -22px;
+            left: 12px;
+        }
+
+        .cloud3::after {
+            width: 55px;
+            height: 35px;
+            top: -18px;
+            right: 12px;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateX(0) translateY(0);
+            }
+            50% {
+                transform: translateX(calc(100vw + 200px)) translateY(-20px);
+            }
+            100% {
+                transform: translateX(calc(100vw + 200px)) translateY(0);
+            }
+        }
+
+        /* Firefly particles */
+        .firefly {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: var(--warmOrange);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--warmOrange);
+            animation: firefly-float 8s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes firefly-float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(-60vh) translateX(30px);
+            }
+        }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header with Logo */
+        .header {
+            text-align: center;
+            padding: 40px 0;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .logo-container {
+            display: inline-block;
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            width: 120px;
+            height: 120px;
+            animation: gentle-bounce 3s infinite ease-in-out;
+        }
+
+        @keyframes gentle-bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .app-title {
+            font-family: 'Caveat', cursive;
+            font-size: 3.5rem;
+            color: var(--deepGreen);
+            font-weight: 700;
+            text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.5);
+            margin-bottom: 10px;
+            animation: fadeIn 1s ease-out 0.3s backwards;
+        }
+
+        .app-tagline {
+            font-size: 1.3rem;
+            color: var(--softBrown);
+            font-weight: 300;
+            font-style: italic;
+            animation: fadeIn 1s ease-out 0.5s backwards;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Main Content */
+        .main-content {
+            animation: fadeIn 1.2s ease-out 0.7s backwards;
+        }
+
+        /* Welcome Screen */
+        .welcome-screen {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 50px;
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1), 
+                        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            border: 3px solid rgba(143, 173, 136, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-screen::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .welcome-screen > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-title {
+            font-family: 'Caveat', cursive;
+            font-size: 2.5rem;
+            color: var(--deepGreen);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .welcome-text {
+            font-size: 1.2rem;
+            color: var(--softBrown);
+            text-align: center;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-label {
+            display: block;
+            font-family: 'Caveat', cursive;
+            font-size: 1.5rem;
+            color: var(--deepGreen);
+            margin-bottom: 10px;
+        }
+
+        .text-input {
+            width: 100%;
+            padding: 15px 20px;
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.1rem;
+            border: 3px solid var(--sageGreen);
+            border-radius: 15px;
+            background: rgba(255, 248, 232, 0.8);
+            color: var(--deepGreen);
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .text-input:focus {
+            border-color: var(--warmOrange);
+            background: rgba(255, 248, 232, 1);
+            box-shadow: 0 0 20px rgba(232, 141, 103, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .text-input::placeholder {
+            color: rgba(90, 124, 90, 0.5);
+            font-style: italic;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 18px 30px;
+            font-family: 'Caveat', cursive;
+            font-size: 1.6rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.5s, height 0.5s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--warmOrange) 0%, #D97755 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(232, 141, 103, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--sageGreen) 0%, var(--deepGreen) 100%);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(143, 173, 136, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Room Screen */
+        .room-screen {
+            display: none;
+        }
+
+        .room-header {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 20px 30px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 2px solid rgba(143, 173, 136, 0.3);
+        }
+
+        .room-info {
+            flex: 1;
+        }
+
+        .room-id {
+            font-family: 'Caveat', cursive;
+            font-size: 1.8rem;
+            color: var(--deepGreen);
+            margin-bottom: 5px;
+        }
+
+        .room-id strong {
+            color: var(--warmOrange);
+        }
+
+        .room-link {
+            font-size: 0.95rem;
+            color: var(--softBrown);
+            word-break: break-all;
+        }
+
+        .btn-copy {
+            padding: 12px 25px;
+            font-family: 'Caveat', cursive;
+            font-size: 1.3rem;
+            background: var(--warmOrange);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(232, 141, 103, 0.3);
+        }
+
+        .btn-copy:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(232, 141, 103, 0.4);
+        }
+
+        .btn-leave {
+            padding: 10px 20px;
+            font-family: 'Caveat', cursive;
+            font-size: 1.2rem;
+            background: var(--softBrown);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-left: 15px;
+        }
+
+        .btn-leave:hover {
+            background: #8B6341;
+            transform: translateY(-2px);
+        }
+
+        /* Main Room Layout */
+        .room-layout {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 20px;
+            height: calc(100vh - 300px);
+            min-height: 500px;
+        }
+
+        .video-area {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.1);
+            border: 3px solid rgba(143, 173, 136, 0.3);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .video-controls {
+            margin-bottom: 20px;
+        }
+
+        .video-input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .video-input {
+            flex: 1;
+            padding: 12px 15px;
+            font-family: 'Crimson Pro', serif;
+            font-size: 1rem;
+            border: 2px solid var(--sageGreen);
+            border-radius: 12px;
+            background: rgba(255, 248, 232, 0.8);
+            color: var(--deepGreen);
+        }
+
+        .btn-load {
+            padding: 12px 25px;
+            font-family: 'Caveat', cursive;
+            font-size: 1.3rem;
+            background: var(--sageGreen);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-load:hover {
+            background: var(--deepGreen);
+            transform: translateY(-2px);
+        }
+
+        .video-container {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 300px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-placeholder {
+            text-align: center;
+            color: var(--softBrown);
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+
+        #videoFrame {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 10px;
+            display: none;
+        }
+
+        /* Chat Area */
+        .chat-area {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.1);
+            border: 3px solid rgba(143, 173, 136, 0.3);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-title {
+            font-family: 'Caveat', cursive;
+            font-size: 2rem;
+            color: var(--deepGreen);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: rgba(255, 248, 232, 0.5);
+            border-radius: 12px;
+            min-height: 200px;
+        }
+
+        .message {
+            margin-bottom: 12px;
+            padding: 10px 15px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            animation: messageSlide 0.3s ease-out;
+        }
+
+        @keyframes messageSlide {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .message-user {
+            font-family: 'Caveat', cursive;
+            font-size: 1.1rem;
+            color: var(--warmOrange);
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .message-text {
+            color: var(--deepGreen);
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+
+        .chat-input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px 15px;
+            font-family: 'Crimson Pro', serif;
+            font-size: 1rem;
+            border: 2px solid var(--sageGreen);
+            border-radius: 12px;
+            background: rgba(255, 248, 232, 0.8);
+            color: var(--deepGreen);
+        }
+
+        .btn-send {
+            padding: 12px 20px;
+            font-family: 'Caveat', cursive;
+            font-size: 1.2rem;
+            background: var(--warmOrange);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-send:hover {
+            background: #D97755;
+            transform: translateY(-2px);
+        }
+
+        /* Status Messages */
+        .status-message {
+            text-align: center;
+            padding: 15px;
+            background: rgba(143, 173, 136, 0.2);
+            border-radius: 12px;
+            margin: 10px 0;
+            font-style: italic;
+            color: var(--deepGreen);
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .app-title {
+                font-size: 2.5rem;
+            }
+
+            .welcome-screen {
+                padding: 30px 20px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .room-layout {
+                grid-template-columns: 1fr;
+                height: auto;
+            }
+
+            .video-area {
+                min-height: 400px;
+            }
+
+            .chat-area {
+                min-height: 400px;
+            }
+
+            .room-header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .btn-copy, .btn-leave {
+                margin-left: 0;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Hide elements */
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Clouds -->
+    <div class="clouds-container">
+        <div class="cloud cloud1"></div>
+        <div class="cloud cloud2"></div>
+        <div class="cloud cloud3"></div>
+    </div>
+
+    <!-- Fireflies -->
+    <script>
+        // Create fireflies dynamically
+        for (let i = 0; i < 15; i++) {
+            const firefly = document.createElement('div');
+            firefly.className = 'firefly';
+            firefly.style.left = Math.random() * 100 + '%';
+            firefly.style.animationDelay = Math.random() * 8 + 's';
+            firefly.style.animationDuration = (Math.random() * 4 + 6) + 's';
+            document.body.appendChild(firefly);
+        }
+    </script>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo-container">
+                <svg class="logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Nest -->
+                    <ellipse cx="100" cy="120" rx="80" ry="45" fill="#A67C52" opacity="0.8"/>
+                    <ellipse cx="100" cy="115" rx="75" ry="40" fill="#C89968" opacity="0.9"/>
+                    
+                    <!-- Nest texture lines -->
+                    <path d="M 40 110 Q 100 105 160 110" stroke="#8B6341" stroke-width="2" fill="none" opacity="0.6"/>
+                    <path d="M 45 120 Q 100 115 155 120" stroke="#8B6341" stroke-width="2" fill="none" opacity="0.6"/>
+                    <path d="M 50 130 Q 100 125 150 130" stroke="#8B6341" stroke-width="2" fill="none" opacity="0.6"/>
+                    
+                    <!-- First character (left) -->
+                    <circle cx="75" cy="95" r="18" fill="#E88D67"/>
+                    <circle cx="70" cy="92" r="3" fill="#2C3E2C"/>
+                    <circle cx="80" cy="92" r="3" fill="#2C3E2C"/>
+                    <path d="M 70 100 Q 75 103 80 100" stroke="#2C3E2C" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                    
+                    <!-- Second character (right) -->
+                    <circle cx="125" cy="95" r="18" fill="#8FAD88"/>
+                    <circle cx="120" cy="92" r="3" fill="#2C3E2C"/>
+                    <circle cx="130" cy="92" r="3" fill="#2C3E2C"/>
+                    <path d="M 120 100 Q 125 103 130 100" stroke="#2C3E2C" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                    
+                    <!-- Leaf decoration -->
+                    <path d="M 155 80 Q 165 70 170 80 Q 165 75 155 80" fill="#8FAD88" opacity="0.7"/>
+                    <path d="M 30 85 Q 20 75 15 85 Q 20 80 30 85" fill="#E88D67" opacity="0.7"/>
+                    
+                    <!-- Hearts floating above -->
+                    <path d="M 100 60 L 95 65 Q 90 70 95 75 Q 100 78 100 70 Q 100 78 105 75 Q 110 70 105 65 Z" fill="#FFB6C1" opacity="0.6"/>
+                </svg>
+            </div>
+            <h1 class="app-title">Ashiyana Homies</h1>
+            <p class="app-tagline">Your cozy nest to watch together, wherever you are</p>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Welcome Screen -->
+            <div id="welcomeScreen" class="welcome-screen">
+                <h2 class="welcome-title">Welcome to Your Nest! 🏡</h2>
+                <p class="welcome-text">
+                    Enter your name and create a cozy room to share with your homie, 
+                    or join an existing nest to watch together!
+                </p>
+                
+                <div class="input-group">
+                    <label class="input-label" for="usernameInput">Your Name</label>
+                    <input 
+                        type="text" 
+                        id="usernameInput" 
+                        class="text-input" 
+                        placeholder="What should we call you?"
+                        maxlength="20"
+                    >
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-primary" id="createRoomBtn">
+                        <span>Create Room</span>
+                    </button>
+                    <button class="btn btn-secondary" id="joinRoomBtn">
+                        <span>Join Room</span>
+                    </button>
+                </div>
+
+                <div id="joinRoomInput" class="input-group hidden" style="margin-top: 20px;">
+                    <label class="input-label" for="roomIdInput">Room ID</label>
+                    <input 
+                        type="text" 
+                        id="roomIdInput" 
+                        class="text-input" 
+                        placeholder="Enter the room ID your friend shared"
+                    >
+                    <button class="btn btn-primary" id="confirmJoinBtn" style="margin-top: 15px; width: 100%;">
+                        <span>Join This Nest</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Room Screen -->
+            <div id="roomScreen" class="room-screen">
+                <div class="room-header">
+                    <div class="room-info">
+                        <div class="room-id">Room: <strong id="displayRoomId"></strong></div>
+                        <div class="room-link" id="roomLinkDisplay"></div>
+                    </div>
+                    <button class="btn-copy" id="copyLinkBtn">Copy Link</button>
+                    <button class="btn-leave" id="leaveRoomBtn">Leave</button>
+                </div>
+
+                <div class="room-layout">
+                    <div class="video-area">
+                        <div class="video-controls">
+                            <div class="video-input-group">
+                                <input 
+                                    type="text" 
+                                    id="videoUrlInput" 
+                                    class="video-input" 
+                                    placeholder="Paste YouTube URL or any website link..."
+                                >
+                                <button class="btn-load" id="loadVideoBtn">Load</button>
+                            </div>
+                            <div class="status-message hidden" id="statusMessage"></div>
+                        </div>
+                        <div class="video-container">
+                            <div class="video-placeholder" id="videoPlaceholder">
+                                <p>✨ Share a YouTube link or website to watch together ✨</p>
+                            </div>
+                            <iframe id="videoFrame" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+                        </div>
+                    </div>
+
+                    <div class="chat-area">
+                        <h3 class="chat-title">Chat</h3>
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="status-message">Connected! Say hello to your homie! 👋</div>
+                        </div>
+                        <div class="chat-input-group">
+                            <input 
+                                type="text" 
+                                id="chatInput" 
+                                class="chat-input" 
+                                placeholder="Type a message..."
+                                maxlength="500"
+                            >
+                            <button class="btn-send" id="sendMessageBtn">Send</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        // Firebase Configuration
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js';
+        import { getDatabase, ref, set, onValue, push, onDisconnect, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDummy-Key-Replace-With-Real-One",
+            authDomain: "ashiyana-homies.firebaseapp.com",
+            databaseURL: "https://ashiyana-homies-default-rtdb.firebaseio.com",
+            projectId: "ashiyana-homies",
+            storageBucket: "ashiyana-homies.appspot.com",
+            messagingSenderId: "123456789",
+            appId: "1:123456789:web:abcdef123456"
+        };
+
+        // For demo purposes, we'll use a mock implementation
+        // In production, you'd use real Firebase
+        let app, database;
+        let currentRoomId = null;
+        let currentUsername = null;
+        let isHost = false;
+
+        // Mock database for demo
+        const mockDB = {
+            rooms: {},
+            listeners: {}
+        };
+
+        function mockRef(path) {
+            return { path };
+        }
+
+        function mockSet(ref, data) {
+            const keys = ref.path.split('/').filter(k => k);
+            let current = mockDB.rooms;
+            for (let i = 0; i < keys.length - 1; i++) {
+                if (!current[keys[i]]) current[keys[i]] = {};
+                current = current[keys[i]];
+            }
+            current[keys[keys.length - 1]] = data;
+            triggerListeners(ref.path);
+        }
+
+        function mockOnValue(ref, callback) {
+            if (!mockDB.listeners[ref.path]) {
+                mockDB.listeners[ref.path] = [];
+            }
+            mockDB.listeners[ref.path].push(callback);
+            
+            // Immediate callback with current data
+            const keys = ref.path.split('/').filter(k => k);
+            let current = mockDB.rooms;
+            for (let key of keys) {
+                current = current?.[key];
+            }
+            callback({ val: () => current });
+        }
+
+        function mockPush(ref) {
+            const id = 'msg_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+            return { 
+                path: ref.path + '/' + id,
+                set: (data) => mockSet({ path: ref.path + '/' + id }, data)
+            };
+        }
+
+        function triggerListeners(path) {
+            Object.keys(mockDB.listeners).forEach(listenerPath => {
+                if (path.startsWith(listenerPath) || listenerPath.startsWith(path)) {
+                    const keys = listenerPath.split('/').filter(k => k);
+                    let current = mockDB.rooms;
+                    for (let key of keys) {
+                        current = current?.[key];
+                    }
+                    mockDB.listeners[listenerPath].forEach(callback => {
+                        callback({ val: () => current });
+                    });
+                }
+            });
+        }
+
+        // Initialize (using mock for demo)
+        try {
+            app = initializeApp(firebaseConfig);
+            database = getDatabase(app);
+        } catch (e) {
+            console.log('Using mock database for demo');
+        }
+
+        // DOM Elements
+        const welcomeScreen = document.getElementById('welcomeScreen');
+        const roomScreen = document.getElementById('roomScreen');
+        const usernameInput = document.getElementById('usernameInput');
+        const createRoomBtn = document.getElementById('createRoomBtn');
+        const joinRoomBtn = document.getElementById('joinRoomBtn');
+        const joinRoomInput = document.getElementById('joinRoomInput');
+        const roomIdInput = document.getElementById('roomIdInput');
+        const confirmJoinBtn = document.getElementById('confirmJoinBtn');
+        const displayRoomId = document.getElementById('displayRoomId');
+        const roomLinkDisplay = document.getElementById('roomLinkDisplay');
+        const copyLinkBtn = document.getElementById('copyLinkBtn');
+        const leaveRoomBtn = document.getElementById('leaveRoomBtn');
+        const videoUrlInput = document.getElementById('videoUrlInput');
+        const loadVideoBtn = document.getElementById('loadVideoBtn');
+        const videoFrame = document.getElementById('videoFrame');
+        const videoPlaceholder = document.getElementById('videoPlaceholder');
+        const statusMessage = document.getElementById('statusMessage');
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        const sendMessageBtn = document.getElementById('sendMessageBtn');
+
+        // Generate Room ID
+        function generateRoomId() {
+            return 'NEST-' + Math.random().toString(36).substr(2, 6).toUpperCase();
+        }
+
+        // Show Status Message
+        function showStatus(message, duration = 3000) {
+            statusMessage.textContent = message;
+            statusMessage.classList.remove('hidden');
+            setTimeout(() => {
+                statusMessage.classList.add('hidden');
+            }, duration);
+        }
+
+        // Create Room
+        createRoomBtn.addEventListener('click', () => {
+            const username = usernameInput.value.trim();
+            if (!username) {
+                alert('Please enter your name first! 😊');
+                usernameInput.focus();
+                return;
+            }
+
+            currentUsername = username;
+            currentRoomId = generateRoomId();
+            isHost = true;
+
+            // Create room in database
+            const roomRef = mockRef(`rooms/${currentRoomId}`);
+            mockSet(roomRef, {
+                host: currentUsername,
+                created: Date.now(),
+                currentUrl: '',
+                users: { [currentUsername]: true }
+            });
+
+            enterRoom();
+        });
+
+        // Join Room Button
+        joinRoomBtn.addEventListener('click', () => {
+            const username = usernameInput.value.trim();
+            if (!username) {
+                alert('Please enter your name first! 😊');
+                usernameInput.focus();
+                return;
+            }
+            joinRoomInput.classList.remove('hidden');
+            roomIdInput.focus();
+        });
+
+        // Confirm Join
+        confirmJoinBtn.addEventListener('click', () => {
+            const username = usernameInput.value.trim();
+            const roomId = roomIdInput.value.trim().toUpperCase();
+            
+            if (!username || !roomId) {
+                alert('Please enter both your name and room ID! 😊');
+                return;
+            }
+
+            currentUsername = username;
+            currentRoomId = roomId;
+            isHost = false;
+
+            // Add user to room
+            const userRef = mockRef(`rooms/${currentRoomId}/users/${currentUsername}`);
+            mockSet(userRef, true);
+
+            enterRoom();
+        });
+
+        // Enter Room
+        function enterRoom() {
+            welcomeScreen.classList.add('hidden');
+            roomScreen.style.display = 'block';
+            displayRoomId.textContent = currentRoomId;
+            
+            const roomLink = `${window.location.href}?room=${currentRoomId}`;
+            roomLinkDisplay.textContent = roomLink;
+
+            // Listen for URL changes
+            const urlRef = mockRef(`rooms/${currentRoomId}/currentUrl`);
+            mockOnValue(urlRef, (snapshot) => {
+                const url = snapshot.val();
+                if (url && url !== videoUrlInput.value) {
+                    loadUrl(url, false);
+                }
+            });
+
+            // Listen for chat messages
+            const messagesRef = mockRef(`rooms/${currentRoomId}/messages`);
+            mockOnValue(messagesRef, (snapshot) => {
+                const messages = snapshot.val();
+                if (messages) {
+                    displayMessages(messages);
+                }
+            });
+
+            showStatus(`Welcome to the nest, ${currentUsername}! 🏡`);
+        }
+
+        // Copy Link
+        copyLinkBtn.addEventListener('click', () => {
+            const roomLink = `${window.location.href.split('?')[0]}?room=${currentRoomId}`;
+            navigator.clipboard.writeText(roomLink).then(() => {
+                showStatus('Link copied! Share it with your homie! 📋');
+            });
+        });
+
+        // Leave Room
+        leaveRoomBtn.addEventListener('click', () => {
+            if (confirm('Are you sure you want to leave this cozy nest? 🥺')) {
+                location.reload();
+            }
+        });
+
+        // Load Video/URL
+        loadVideoBtn.addEventListener('click', () => {
+            const url = videoUrlInput.value.trim();
+            if (!url) {
+                alert('Please enter a URL! 😊');
+                return;
+            }
+            loadUrl(url, true);
+        });
+
+        function loadUrl(url, updateDB = true) {
+            let embedUrl = url;
+
+            // Convert YouTube URLs to embed format
+            if (url.includes('youtube.com') || url.includes('youtu.be')) {
+                const videoId = extractYouTubeId(url);
+                if (videoId) {
+                    embedUrl = `https://www.youtube.com/embed/${videoId}`;
+                }
+            }
+
+            videoFrame.src = embedUrl;
+            videoFrame.style.display = 'block';
+            videoPlaceholder.style.display = 'none';
+            videoUrlInput.value = url;
+
+            if (updateDB) {
+                const urlRef = mockRef(`rooms/${currentRoomId}/currentUrl`);
+                mockSet(urlRef, url);
+                showStatus('Content loaded! Everyone can see it now! ✨');
+            }
+        }
+
+        function extractYouTubeId(url) {
+            const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
+            const match = url.match(regExp);
+            return (match && match[2].length === 11) ? match[2] : null;
+        }
+
+        // Send Message
+        function sendMessage() {
+            const message = chatInput.value.trim();
+            if (!message) return;
+
+            const messagesRef = mockRef(`rooms/${currentRoomId}/messages`);
+            const newMessageRef = mockPush(messagesRef);
+            newMessageRef.set({
+                user: currentUsername,
+                text: message,
+                timestamp: Date.now()
+            });
+
+            chatInput.value = '';
+        }
+
+        sendMessageBtn.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        // Display Messages
+        function displayMessages(messages) {
+            const messageArray = Object.entries(messages)
+                .map(([id, msg]) => ({ id, ...msg }))
+                .sort((a, b) => a.timestamp - b.timestamp);
+
+            chatMessages.innerHTML = messageArray.map(msg => `
+                <div class="message">
+                    <div class="message-user">${msg.user}</div>
+                    <div class="message-text">${escapeHtml(msg.text)}</div>
+                </div>
+            `).join('');
+
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Check URL parameters for room joining
+        const urlParams = new URLSearchParams(window.location.search);
+        const roomParam = urlParams.get('room');
+        if (roomParam) {
+            roomIdInput.value = roomParam;
+            joinRoomInput.classList.remove('hidden');
+        }
+
+        // Enter key on username
+        usernameInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                createRoomBtn.click();
+            }
+        });
+
+        videoUrlInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                loadVideoBtn.click();
+            }
+        });
+    </script>
+</body>
+</html>
